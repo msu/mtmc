@@ -773,13 +773,13 @@ export function decodeFromBytes(bytes) {
     return result
   }
 
-  // Register-immediate operations (dst, imm16 little-endian in bytes 2-3)
+  // Register-immediate operations (dst, imm16 big-endian in bytes 2-3)
   if (opcode === Opcode.MOV_REG_IMM || opcode === Opcode.ADD_REG_IMM ||
       opcode === Opcode.SUB_REG_IMM || opcode === Opcode.AND_REG_IMM ||
       opcode === Opcode.OR_REG_IMM || opcode === Opcode.XOR_REG_IMM ||
       opcode === Opcode.CMP_REG_IMM) {
     result.dst = byte1
-    result.imm = (byte2 << 8) | byte3  // Little-endian in instruction bytes
+    result.imm = (byte2 << 8) | byte3  // Big-endian in instruction bytes
     return result
   }
 
@@ -795,14 +795,14 @@ export function decodeFromBytes(bytes) {
       opcode === Opcode.ADD_MEM || opcode === Opcode.SUB_MEM ||
       opcode === Opcode.CMP_MEM || opcode === Opcode.INC_MEM || opcode === Opcode.DEC_MEM) {
     result.reg = byte1
-    result.addr = (byte2 << 8) | byte3  // Little-endian
+    result.addr = (byte2 << 8) | byte3  // Big-endian
     return result
   }
 
-  // Store operations (src, addr) - note: addr is little-endian in bytes 2-3
+  // Store operations (src, addr) - note: addr is big-endian in bytes 2-3
   if (opcode === Opcode.STORE || opcode === Opcode.STOREB) {
     result.src = byte1
-    result.addr = (byte2 << 8) | byte3  // Little-endian
+    result.addr = (byte2 << 8) | byte3  // Big-endian
     return result
   }
 
@@ -827,7 +827,7 @@ export function decodeFromBytes(bytes) {
   // Store immediate to register-indirect (base, imm16)
   if (opcode === Opcode.STOREI) {
     result.base = byte1
-    result.imm = (byte2 << 8) | byte3  // Little-endian
+    result.imm = (byte2 << 8) | byte3  // Big-endian
     return result
   }
 
@@ -838,11 +838,11 @@ export function decodeFromBytes(bytes) {
     return result
   }
 
-  // Jump/Call instructions (addr in bytes 2-3, little-endian)
+  // Jump/Call instructions (addr in bytes 2-3, big-endian)
   if (opcode === Opcode.JMP || opcode === Opcode.JE || opcode === Opcode.JNE ||
       opcode === Opcode.JL || opcode === Opcode.JG || opcode === Opcode.JLE ||
       opcode === Opcode.JGE || opcode === Opcode.LOOP || opcode === Opcode.CALL) {
-    result.addr = (byte2 << 8) | byte3  // Little-endian
+    result.addr = (byte2 << 8) | byte3  // Big-endian
     return result
   }
 

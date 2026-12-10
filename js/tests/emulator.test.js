@@ -459,7 +459,7 @@ describe('Instruction Decoder', () => {
   })
 
   describe('4-Byte Instructions - Register-Immediate', () => {
-    it('should decode MOV AX, 0x1234 (little-endian imm)', () => {
+    it('should decode MOV AX, 0x1234 (big-endian imm)', () => {
       mem.writeByte(0x0100, Opcode.MOV_REG_IMM)
       mem.writeByte(0x0101, 0)     // AX dst
       mem.writeByte(0x0102, 0x12)  // imm high byte
